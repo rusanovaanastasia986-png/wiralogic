@@ -1,0 +1,32 @@
+dialog {
+  margin: auto;
+  padding: 0;
+  background: #101018;
+  color: var(--text);
+  border-radius: 22px;
+  max-height: 88dvh;
+  width: min(94%, 870px);
+  max-width: 94%;
+  border: 1px solid #ffffff2b;
+  overscroll-behavior: contain;
+  box-shadow: 0 30px 90px #000b;
+  animation: appear 0.38s var(--ease);
+}
+dialog::backdrop {
+  background: #040408c9;
+  backdrop-filter: blur(9px);
+}
+.dialog-content {
+  position: relative;
+  padding: clamp(24px, 4vw, 50px);
+}
+.dialog-content .close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #191926;
+  z-index: 3;
+}
+.dialog-content .close:hover {
+  background: #312745;
+}

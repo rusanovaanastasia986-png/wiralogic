@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./hero.css";
+@import "./sections.css";
+@import "./dialog.css";
+@import "./contacts.css";
+@import "./portfolio.css";
