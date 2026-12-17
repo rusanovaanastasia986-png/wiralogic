@@ -1,11 +1,17 @@
 import type { NextConfig } from "next";
 
+const isPages = process.env.CF_PAGES === "1";
 const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   turbopack: { root: process.cwd() },
-  images: { qualities: [75, 88] },
-  async headers() {
+  images: { qualities: [75, 88], unoptimized: isPages },
+};
+
+if (isPages) {
+  config.output = "export";
+} else {
+  config.headers = async () => {
     return [
       {
         source: "/:path*",
@@ -16,6 +22,6 @@ const config: NextConfig = {
         ],
       },
     ];
-  },
-};
+  };
+}
 export default config;
