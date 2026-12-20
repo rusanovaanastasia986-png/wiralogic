@@ -20,29 +20,31 @@ export function Contacts() {
     { label: "Электронная почта", value: email, href: "mailto:" + email, icon: Mail },
   ].filter((contact) => contact.value);
   return (
-    <section id="contacts" className="shell section contacts">
-      <div className="contact-info reveal">
-        <h2>
-          Мои <span className="spectrum">контакты</span>
-        </h2>
-        <p>
-          Расскажите, какой сайт вам нужен или какую задачу вы хотите автоматизировать. Я предложу
-          решение и оценю объём работы.
-        </p>
-      </div>
-      <div className="contact-box reveal">
-        <h3>{profile.fullName}</h3>
-        <p>Веб-разработка и автоматизация на Python</p>
-        {contacts.map(({ label, value, href, icon: Icon }) => (
-          <a key={label} className="contact-method" href={href}>
-            <Icon size={22} aria-hidden="true" />
-            <span>
-              <small>{label}</small>
-              {value}
-            </span>
-            <ArrowUpRight size={20} aria-hidden="true" />
-          </a>
-        ))}
+    <section id="contacts" className="section contacts">
+      <div className="shell contact-layout">
+        <div className="contact-info">
+          <h2>
+            Давайте создадим <span>что-то вместе</span>
+          </h2>
+          <p>
+            Расскажите, какой сайт вам нужен или какую задачу вы хотите автоматизировать. Я предложу
+            решение и оценю объём работы.
+          </p>
+        </div>
+        <div className="contact-box">
+          <h3>{profile.fullName}</h3>
+          <p>Веб-разработка и автоматизация на Python</p>
+          {contacts.map(({ label, value, href, icon: Icon }) => (
+            <a key={label} className="contact-method" href={href}>
+              <Icon size={22} aria-hidden="true" />
+              <span>
+                <small>{label}</small>
+                {value}
+              </span>
+              <ArrowUpRight size={20} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

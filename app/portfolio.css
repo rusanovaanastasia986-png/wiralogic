@@ -11,21 +11,24 @@
 }
 .filters button {
   border: 1px solid var(--border);
-  border-radius: 40px;
+  border-radius: var(--control-radius);
   padding: 11px 20px;
   min-height: 44px;
   font-size: 15px;
   color: var(--soft);
-  transition: 0.3s;
+  transition:
+    color 0.25s,
+    background 0.25s,
+    border-color 0.25s;
 }
 .filters button:hover {
   color: var(--text);
-  border-color: #867bad;
+  border-color: var(--accent);
 }
 .filters button[aria-pressed="true"] {
-  border-color: #9b70ff;
-  color: #e6deff;
-  background: #261b40;
+  border-color: var(--onyx);
+  color: white;
+  background: var(--onyx);
 }
 .projects-grid {
   position: relative;
@@ -79,7 +82,7 @@
 .phone {
   position: absolute;
   border: 0.22cqw solid #999;
-  box-shadow: 1cqw 2cqw 5cqw #1007018c;
+  box-shadow: 0.7cqw 2cqw 5.5cqw -0.5cqw #19191d70;
   background: #0c0c0c;
   transition: transform 0.65s var(--ease);
 }
@@ -121,7 +124,7 @@
   position: relative;
   overflow: hidden;
   background: #131313;
-  color: white;
+  color: var(--text);
 }
 .phone .screen {
   border-radius: 2cqw;
@@ -134,19 +137,20 @@
   letter-spacing: -0.04em;
   margin-top: 8px;
 }
-.project-copy p:first-child,
-.case p:first-child {
-  color: #bca3ff;
+.project-copy .project-label,
+.case .project-label {
+  color: var(--accent);
   font-size: 14px;
+  margin: 6px 0 16px;
 }
 .project-copy > div {
   margin-top: 24px;
 }
-.case p:first-child {
-  padding-right: 44px;
-}
 .case h2 {
-  margin: 10px 0 28px;
+  margin: 0;
+  padding-right: 44px;
+  font-size: clamp(26px, 6vw, 52px);
+  overflow-wrap: anywhere;
 }
 .case h3 {
   margin-top: 28px;

@@ -54,8 +54,8 @@ function ProjectLink({ item, primary = false }: { item: Project; primary?: boole
 function ProjectDetails({ item }: { item: Project }) {
   return (
     <div className="case">
-      <p>{projectLabel(item)}</p>
       <h2>{item.title}</h2>
+      <p className="project-label">{projectLabel(item)}</p>
       <Preview item={item} />
       <h3>Задача</h3>
       <p>{item.task}</p>
@@ -68,6 +68,14 @@ function ProjectDetails({ item }: { item: Project }) {
   );
 }
 
+export function ProjectDialog({ item, onDismiss }: { item: Project; onDismiss: () => void }) {
+  return (
+    <Dialog onDismiss={onDismiss} label={"Кейс " + item.title}>
+      <ProjectDetails item={item} />
+    </Dialog>
+  );
+}
+
 export function Projects() {
   const [filter, setFilter] = useState("Все");
   const [selected, setSelected] = useState<Project | null>(null);
@@ -75,7 +83,7 @@ export function Projects() {
   const filteredProjects = projects.filter((item) => filter === "Все" || item.category === filter);
   return (
     <section className="shell section" id="projects">
-      <h2 className="reveal">
+      <h2>
         Работы, которые <span>говорят сами за себя.</span>
       </h2>
       <p className="projects-note">
@@ -116,8 +124,8 @@ export function Projects() {
                 <Preview item={item} />
               </button>
               <div className="project-copy">
-                <p>{projectLabel(item)}</p>
                 <h3>{item.title}</h3>
+                <p className="project-label">{projectLabel(item)}</p>
                 <p>{item.task}</p>
                 <div className="flex items-center flex-wrap gap-x-6 gap-y-2">
                   <button
@@ -135,11 +143,7 @@ export function Projects() {
           ))}
         </AnimatePresence>
       </div>
-      {selected && (
-        <Dialog onDismiss={() => setSelected(null)} label={"Кейс " + selected.title}>
-          <ProjectDetails item={selected} />
-        </Dialog>
-      )}
+      {selected && <ProjectDialog item={selected} onDismiss={() => setSelected(null)} />}
     </section>
   );
 }

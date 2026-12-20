@@ -15,12 +15,16 @@ export function Dialog({
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const modal = ref.current!;
+    const trigger = document.activeElement;
     const previous = document.documentElement.style.overflow;
     modal.showModal();
     document.documentElement.style.overflow = "hidden";
     return () => {
       modal.close();
       document.documentElement.style.overflow = previous;
+      if (trigger instanceof HTMLElement && trigger.isConnected) {
+        trigger.focus({ preventScroll: true });
+      }
     };
   }, []);
   return (

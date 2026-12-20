@@ -1,27 +1,23 @@
 import Image from "next/image";
-import { ArrowUp, ArrowUpRight, Braces } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/config";
 import { benefits, services, steps, faq } from "@/lib/sections";
 
 export function Benefits() {
   return (
     <section id="benefits" className="shell section">
-      <h2 className="reveal">
+      <h2>
         Больше времени на клиентов.
         <br />
         <span>Меньше ручной работы.</span>
       </h2>
-      <div className="benefits reveal grid">
-        {benefits.map(({ title, text, icon: Icon, art }) => {
-          return (
-            <article className="tile tilt" key={title}>
-              {art && <Image className="tile-art" src={art} width={280} height={280} alt="" />}
-              <Icon className="feature-icon" size={30} aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          );
-        })}
+      <div className="benefits grid">
+        {benefits.map(({ title, text }) => (
+          <article key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -30,13 +26,13 @@ export function Benefits() {
 export function Services() {
   return (
     <section id="services" className="shell section">
-      <h2 className="reveal">
+      <h2>
         Ваши идеи. <span>Мои технологии.</span>
       </h2>
-      <div className="services grid reveal">
+      <div className="services grid">
         {services.map(({ title, text, icon: Icon }) => {
           return (
-            <article className="tile service tilt" key={title}>
+            <article className="service" key={title}>
               <div className="flex items-start gap-5">
                 <Icon className="feature-icon" size={27} aria-hidden="true" />
                 <h3>{title}</h3>
@@ -56,16 +52,17 @@ export function Services() {
 export function About() {
   return (
     <section id="about" className="shell section about grid items-center">
-      <div className="portrait reveal">
+      <div className="portrait">
         <Image
           src={profile.photo}
           alt={profile.photoAlt}
-          width={760}
-          height={900}
-          sizes="(max-width:760px) 90vw, 40vw"
+          width={1122}
+          height={1402}
+          quality={88}
+          sizes="(max-width:820px) 90vw, 40vw"
         />
       </div>
-      <div className="reveal">
+      <div>
         <h2>
           Ваш проект — больше, <span>чем просто код.</span>
         </h2>
@@ -80,10 +77,7 @@ export function About() {
         </p>
         <ul className="tags" aria-label="Технологии">
           {profile.technologies.map((tech) => (
-            <li key={tech}>
-              <Braces size={15} aria-hidden="true" />
-              {tech}
-            </li>
+            <li key={tech}>{tech}</li>
           ))}
         </ul>
       </div>
@@ -94,12 +88,12 @@ export function About() {
 export function Process() {
   return (
     <section id="process" className="shell section split">
-      <h2 className="reveal">
+      <h2>
         От вашей идеи <span>до запуска проекта.</span>
       </h2>
       <ol className="timeline">
         {steps.map(({ title, text }, i) => (
-          <li key={title} className="reveal">
+          <li key={title}>
             <span>{String(i + 1).padStart(2, "0")}</span>
             <div>
               <h3>{title}</h3>
@@ -115,10 +109,10 @@ export function Process() {
 export function FAQ() {
   return (
     <section id="faq" className="shell section split">
-      <h2 className="reveal">
+      <h2>
         Частые <span>вопросы</span>
       </h2>
-      <div className="faq reveal">
+      <div className="faq">
         {faq.map(({ question, answer }) => (
           <details key={question} name="faq">
             <summary>
@@ -135,19 +129,18 @@ export function FAQ() {
 
 export function Footer() {
   return (
-    <footer className="shell flex flex-wrap items-center justify-between gap-6">
-      <div>
-        <p>
-          © {new Date().getFullYear()} {profile.brand}
-        </p>
-        <p>Самозанятая {profile.fullName}</p>
-        <a className="link break-all" href={"mailto:" + profile.contacts.email}>
-          {profile.contacts.email}
+    <footer>
+      <div className="shell flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <p>
+            © {new Date().getFullYear()} {profile.brand}
+          </p>
+          <p>Самозанятая {profile.fullName}</p>
+        </div>
+        <a className="link" href="#home">
+          Наверх <ArrowUp size={18} />
         </a>
       </div>
-      <a className="link" href="#home">
-        Наверх <ArrowUp size={18} />
-      </a>
     </footer>
   );
 }

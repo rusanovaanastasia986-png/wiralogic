@@ -4,45 +4,34 @@ import {
   CodeXml,
   FileCode,
   GalleryHorizontalEnd,
-  Headphones,
   Layers3,
-  MonitorSmartphone,
   PanelsTopLeft,
-  Search,
   ShoppingBag,
   Table2,
 } from "lucide-react";
 
 export const benefits = [
   {
-    icon: MonitorSmartphone,
-    art: "/images/bloom.webp",
     title: "Удобный сайт",
     text: "Клиент может изучить ваши услуги, посмотреть примеры работ и оставить заявку с телефона или компьютера.",
   },
   {
-    icon: FileCode,
     title: "Отчёты без рутины",
     text: "Скрипт на Python объединит данные из нескольких файлов и подготовит отчёт к началу рабочего дня.",
   },
   {
-    icon: Search,
     title: "Актуальные цены",
     text: "Парсер соберёт цены из разрешённых поставщиками источников в одну таблицу. Вам останется сравнить предложения.",
   },
   {
-    icon: Bot,
     title: "Запись в Telegram",
     text: "Telegram-бот ответит на частые вопросы, уточнит пожелания клиента и передаст вам заявку.",
   },
   {
-    icon: Boxes,
     title: "Связь между сервисами",
     text: "Настрою уведомления о новых заявках. В Telegram может приходить только номер заявки, а контакты клиента останутся в вашей системе.",
   },
   {
-    icon: Headphones,
-    art: "/images/coil.webp",
     title: "Поддержка после запуска",
     text: "Покажу, как обновлять сайт, запускать скрипты и менять ответы бота. Помогу с доработками.",
   },
